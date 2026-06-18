@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.spotify-volume {
+  width: 90px;
+  height: 4px;
+  appearance: none;
+  cursor: pointer;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    to right,
+    #1db954 0%,
+    #1db954 var(--progress),
+    #535353 var(--progress),
+    #535353 100%
+  );
+}
+
+.spotify-volume::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.spotify-volume:hover::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+.spotify-volume::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  border: none;
+  opacity: 0;
+}
+
+.spotify-volume:hover::-moz-range-thumb {
+  opacity: 1;
+}
